@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>jeu de devinette</h1>
+  <div class="container">
+    <p id="msg1">donnes un element entre 1 et 100</p>
+    <input type="number" placeholder="entrer un number">
+    <button>verifier</button>
+  </div>
+  <script>
+      const nb=Math.floor(1+Math.random()*100)
+      let input=document.querySelector('input')
+      let p = document.createElement('p')
+      p.id='msg2'
+      let container=document.querySelector('.container')
+      let compt=0
+      let btn=document.querySelector('button')
+      btn.addEventListener('click',function()
+      {
+          let con = +(input.value)
+          compt++
+          if (!con || (con<0 || con>100)){
+            p.textContent = 'entere n\'est pas valid'
+            p.style.color='red'
+          }else if(con<nb){
+            p.textContent="Too small! Try again."
+            p.style.color='yellow'
+          }else if(con>nb){
+            p.textContent="Too big! Try again."
+            p.style.color='orange'
+        }else if(con==nb){
+          p.textContent='Great u find the right number'
+          p.style.color='green'
+        }
+      container.append(p)
+    })
+      
+  </script>
+</body>
+</html>
